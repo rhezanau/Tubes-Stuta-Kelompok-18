@@ -5,7 +5,7 @@ int main() {
     char pilihan;
 
     do {
-        cout << "\n===== SISTEM PENGELOLAAN TOKO LAPTOP =====\n";
+        cout << "\n===== SISTEM PENJUALAN TOKO LAPTOP =====\n";
         cout << "a. Tambahkan Pembeli\n";
         cout << "b. Tambahkan Laptop\n";
         cout << "c. Tambahkan Transaksi\n";
