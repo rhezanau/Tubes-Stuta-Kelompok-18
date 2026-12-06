@@ -1,0 +1,11 @@
+# depslib dependency file v1.0
+1796491492 source:c:\codeblocks\stutatubes\main.cpp
+	"tokolaptop.h"
+
+1796491464 c:\codeblocks\stutatubes\tokolaptop.h
+	<iostream>
+	<string>
+
+1796491477 source:c:\codeblocks\stutatubes\tokolaptop.cpp
+	"tokolaptop.h"
+
