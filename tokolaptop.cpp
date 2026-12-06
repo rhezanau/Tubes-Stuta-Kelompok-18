@@ -5,7 +5,6 @@ Pembeli *headP = NULL;
 Laptop *headC = NULL;
 Relasi *headR = NULL;
 
-// A. TAMBAH PEMBELI
 void insertParent() {
     Pembeli *r = new Pembeli;
 
@@ -32,7 +31,6 @@ void insertParent() {
     cout << "Pembeli berhasil ditambahkan!\n";
 }
 
-// B. TAMBAH LAPTOP
 void insertChild() {
     Laptop *r = new Laptop;
 
@@ -62,7 +60,6 @@ void insertChild() {
     cout << "Laptop berhasil ditambahkan!\n";
 }
 
-// C. TAMBAH TRANSAKSI
 void insertRelation() {
     string idP, idL;
 
@@ -132,7 +129,6 @@ void insertRelation() {
     cout << "Transaksi berhasil ditambahkan!\n";
 }
 
-// D. HAPUS PEMBELI
 void deleteParent() {
     string id;
     cout << "\nID Pembeli: ";
@@ -182,7 +178,6 @@ void deleteParent() {
     cout << "Pembeli berhasil dihapus!\n";
 }
 
-// E. HAPUS LAPTOP
 void deleteChild() {
     string id;
     cout << "\nID Laptop: ";
@@ -232,7 +227,6 @@ void deleteChild() {
     cout << "Laptop berhasil dihapus!\n";
 }
 
-// F. HAPUS TRANSAKSI
 void deleteRelation() {
     string id;
     cout << "\nID Transaksi: ";
@@ -263,7 +257,6 @@ void deleteRelation() {
     cout << "Transaksi berhasil dihapus!\n";
 }
 
-// G. CARI PEMBELI
 void findParent() {
     string id;
     cout << "\nID Pembeli: ";
@@ -285,7 +278,6 @@ void findParent() {
     cout << "Pembeli tidak ditemukan!\n";
 }
 
-// H. CARI LAPTOP
 void findChild() {
     string id;
     cout << "\nID Laptop: ";
@@ -308,7 +300,6 @@ void findChild() {
     cout << "Laptop tidak ditemukan!\n";
 }
 
-// I. CARI RELASI PEMBELI DAN LAPTOP
 void findRelation() {
     string idP, idL;
 
