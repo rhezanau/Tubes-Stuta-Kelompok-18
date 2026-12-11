@@ -42,4 +42,13 @@ void findParent();
 void findChild();
 void findRelation();
 
+void showAllParent();
+void showAllChild();
+void showChildParent();
+void showParentChild();
+void showAllParentRelation();
+void showAllChildRelation();
+
+void countChildParent();
+
 #endif
