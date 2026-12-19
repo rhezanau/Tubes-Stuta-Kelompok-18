@@ -5,7 +5,6 @@ Pembeli *headP = NULL;
 Laptop *headC = NULL;
 Relasi *headR = NULL;
 
-// A. INSERT PEMBELI
 void insertParent() {
     Pembeli *r = new Pembeli;
 
@@ -15,7 +14,7 @@ void insertParent() {
     Pembeli *j = headP;
     while (j != NULL) {
         if (j->id == r->id) {
-            cout << "ID Pembeli sudah ada!\n";
+            cout << "ID Pembeli sudah digunakan!\n";
             delete r;
             return;
         }
@@ -44,7 +43,6 @@ void insertParent() {
     cout << "Pembeli berhasil ditambahkan!\n";
 }
 
-// B. INSERT LAPTOP
 void insertChild() {
     Laptop *r = new Laptop;
 
@@ -54,24 +52,24 @@ void insertChild() {
     Laptop *j = headC;
     while (j != NULL) {
         if (j->id == r->id) {
-            cout << "ID Laptop sudah ada!\n";
+            cout << "ID Laptop sudah digunakan!\n";
             delete r;
             return;
         }
         j = j->next;
     }
 
-    cout << "Merek: ";
+    cout << "Merek Laptop: ";
     cin >> r->merek;
 
-    cout << "Model: ";
+    cout << "Model Laptop: ";
     cin.ignore();
     getline(cin, r->model);
 
-    cout << "Harga: ";
+    cout << "Harga Laptop: ";
     cin >> r->harga;
 
-    cout << "Stok: ";
+    cout << "Stok Laptop: ";
     cin >> r->stok;
 
     if (r->harga <= 0 || r->stok < 0) {
@@ -94,11 +92,12 @@ void insertChild() {
     cout << "Laptop berhasil ditambahkan!\n";
 }
 
-// C. INSERT TRANSAKSI BANYAK LAPTOP
 void insertRelation() {
-    string idT, idP, idL;
+    string idT, idP, idL, tanggal;
     char lanjut;
+    int jumlah;
     int totalTransaksi = 0;
+    bool berhasil = false;
 
     cout << "\n===== TAMBAHKAN TRANSAKSI =====\n";
 
@@ -106,6 +105,7 @@ void insertRelation() {
     cin >> idT;
 
     Relasi *j = headR;
+
     while (j != NULL) {
         if (j->idTransaksi == idT) {
             cout << "ID Transaksi sudah digunakan!\n";
@@ -115,13 +115,13 @@ void insertRelation() {
     }
 
     cout << "Tanggal Transaksi: ";
-    cin >> idL;
-    string tanggal = idL;
+    cin >> tanggal;
 
     cout << "ID Pembeli: ";
     cin >> idP;
 
     Pembeli *p = headP;
+
     while (p != NULL && p->id != idP)
         p = p->next;
 
@@ -135,52 +135,52 @@ void insertRelation() {
         cin >> idL;
 
         Laptop *l = headC;
+
         while (l != NULL && l->id != idL)
             l = l->next;
 
         if (l == NULL) {
             cout << "Laptop tidak ditemukan!\n";
-            cout << "Tambah laptop lain? (y/n): ";
-            cin >> lanjut;
-            continue;
-        }
-
-        cout << "Model: " << l->model << endl;
-        cout << "Harga: " << l->harga << endl;
-        cout << "Stok: " << l->stok << endl;
-
-        int jumlah;
-
-        cout << "Jumlah beli: ";
-        cin >> jumlah;
-
-        if (jumlah <= 0 || jumlah > l->stok) {
-            cout << "Jumlah tidak valid atau stok tidak cukup!\n";
         } else {
-            Relasi *r = new Relasi;
+            cout << "Model: " << l->model << endl;
+            cout << "Harga: Rp" << l->harga << endl;
+            cout << "Stok: " << l->stok << endl;
 
-            r->idTransaksi = idT;
-            r->tanggal = tanggal;
-            r->jumlah = jumlah;
-            r->totalHarga = jumlah * l->harga;
-            r->pembeli = p;
-            r->laptop = l;
-            r->next = NULL;
+            cout << "Jumlah Beli: ";
+            cin >> jumlah;
 
-            if (headR == NULL) {
-                headR = r;
+            if (jumlah <= 0 || jumlah > l->stok) {
+                cout << "Jumlah tidak valid atau stok tidak cukup!\n";
             } else {
-                Relasi *k = headR;
-                while (k->next != NULL)
-                    k = k->next;
-                k->next = r;
+                Relasi *r = new Relasi;
+
+                r->idTransaksi = idT;
+                r->tanggal = tanggal;
+                r->jumlah = jumlah;
+                r->totalHarga = jumlah * l->harga;
+                r->pembeli = p;
+                r->laptop = l;
+                r->next = NULL;
+
+                if (headR == NULL) {
+                    headR = r;
+                } else {
+                    Relasi *k = headR;
+
+                    while (k->next != NULL)
+                        k = k->next;
+
+                    k->next = r;
+                }
+
+                l->stok -= jumlah;
+                p->totalBelanja += r->totalHarga;
+                totalTransaksi += r->totalHarga;
+
+                berhasil = true;
+
+                cout << "Laptop berhasil ditambahkan ke transaksi!\n";
             }
-
-            l->stok -= jumlah;
-            p->totalBelanja += r->totalHarga;
-            totalTransaksi += r->totalHarga;
-
-            cout << "Laptop berhasil ditambahkan!\n";
         }
 
         cout << "\nTambah laptop lain? (y/n): ";
@@ -188,13 +188,16 @@ void insertRelation() {
 
     } while (lanjut == 'y' || lanjut == 'Y');
 
-    cout << "\n===== TRANSAKSI BERHASIL =====\n";
-    cout << "ID Transaksi: " << idT << endl;
-    cout << "Nama Pembeli: " << p->nama << endl;
-    cout << "Total Transaksi: Rp" << totalTransaksi << endl;
+    if (berhasil) {
+        cout << "\n===== TRANSAKSI BERHASIL =====\n";
+        cout << "ID Transaksi: " << idT << endl;
+        cout << "Nama Pembeli: " << p->nama << endl;
+        cout << "Total Transaksi: Rp" << totalTransaksi << endl;
+    } else {
+        cout << "\nTidak ada laptop yang berhasil ditambahkan.\n";
+    }
 }
 
-// D. DELETE PEMBELI
 void deleteParent() {
     string id;
 
@@ -242,10 +245,9 @@ void deleteParent() {
 
     delete r;
 
-    cout << "Pembeli dan seluruh relasinya berhasil dihapus!\n";
+    cout << "Pembeli dan seluruh transaksinya berhasil dihapus!\n";
 }
 
-// E. DELETE LAPTOP
 void deleteChild() {
     string id;
 
@@ -296,7 +298,6 @@ void deleteChild() {
     cout << "Laptop dan seluruh relasinya berhasil dihapus!\n";
 }
 
-// F. DELETE TRANSAKSI
 void deleteRelation() {
     string id;
 
@@ -329,12 +330,11 @@ void deleteRelation() {
     }
 
     if (ketemu)
-        cout << "Semua laptop dalam transaksi berhasil dihapus!\n";
+        cout << "Transaksi berhasil dihapus!\n";
     else
         cout << "Transaksi tidak ditemukan!\n";
 }
 
-// G. FIND PEMBELI
 void findParent() {
     string id;
 
@@ -345,7 +345,7 @@ void findParent() {
 
     while (r != NULL) {
         if (r->id == id) {
-            cout << "\nID: " << r->id;
+            cout << "\nID Pembeli: " << r->id;
             cout << "\nNama: " << r->nama;
             cout << "\nTelepon: " << r->telepon;
             cout << "\nTotal Belanja: Rp" << r->totalBelanja << endl;
@@ -357,7 +357,6 @@ void findParent() {
     cout << "Pembeli tidak ditemukan!\n";
 }
 
-// H. FIND LAPTOP
 void findChild() {
     string id;
 
@@ -368,7 +367,7 @@ void findChild() {
 
     while (r != NULL) {
         if (r->id == id) {
-            cout << "\nID: " << r->id;
+            cout << "\nID Laptop: " << r->id;
             cout << "\nMerek: " << r->merek;
             cout << "\nModel: " << r->model;
             cout << "\nHarga: Rp" << r->harga;
@@ -381,12 +380,12 @@ void findChild() {
     cout << "Laptop tidak ditemukan!\n";
 }
 
-// I. FIND TRANSAKSI
 void findRelation() {
     string id;
     bool ketemu = false;
+    int total = 0;
 
-    cout << "\nMasukkan ID Transaksi: ";
+    cout << "\nID Transaksi: ";
     cin >> id;
 
     Relasi *r = headR;
@@ -408,19 +407,21 @@ void findRelation() {
             cout << "Model: " << r->laptop->model << endl;
             cout << "Jumlah: " << r->jumlah << endl;
             cout << "Harga: Rp" << r->laptop->harga << endl;
-            cout << "Total Harga: Rp" << r->totalHarga << endl;
+            cout << "Subtotal: Rp" << r->totalHarga << endl;
 
+            total += r->totalHarga;
             ketemu = true;
         }
 
         r = r->next;
     }
 
-    if (!ketemu)
+    if (ketemu)
+        cout << "\nTotal Seluruh Transaksi: Rp" << total << endl;
+    else
         cout << "Transaksi tidak ditemukan!\n";
 }
 
-// J. SHOW SEMUA PEMBELI
 void showAllParent() {
     Pembeli *r = headP;
 
@@ -434,11 +435,11 @@ void showAllParent() {
         cout << "\nNama: " << r->nama;
         cout << "\nTelepon: " << r->telepon;
         cout << "\nTotal Belanja: Rp" << r->totalBelanja << endl;
+
         r = r->next;
     }
 }
 
-// K. SHOW SEMUA LAPTOP
 void showAllChild() {
     Laptop *r = headC;
 
@@ -453,11 +454,11 @@ void showAllChild() {
         cout << "\nModel: " << r->model;
         cout << "\nHarga: Rp" << r->harga;
         cout << "\nStok: " << r->stok << endl;
+
         r = r->next;
     }
 }
 
-// L. SHOW LAPTOP DARI PEMBELI
 void showChildParent() {
     string id;
     bool ketemu = false;
@@ -485,94 +486,18 @@ void showChildParent() {
             cout << "\nID Laptop: " << r->laptop->id;
             cout << "\nModel: " << r->laptop->model;
             cout << "\nJumlah: " << r->jumlah;
-            cout << "\nTotal Harga: Rp" << r->totalHarga << endl;
+            cout << "\nSubtotal: Rp" << r->totalHarga << endl;
+
             ketemu = true;
         }
+
         r = r->next;
     }
 
     if (!ketemu)
-        cout << "Belum ada transaksi!\n";
+        cout << "Pembeli belum memiliki transaksi!\n";
 }
 
-// M. SHOW SETIAP PEMBELI BESERTA LAPTOPNYA
-void showAllParentRelation() {
-    Pembeli *p = headP;
-
-    if (p == NULL) {
-        cout << "Data pembeli kosong!\n";
-        return;
-    }
-
-    while (p != NULL) {
-        cout << "\n========================";
-        cout << "\nID Pembeli: " << p->id;
-        cout << "\nNama: " << p->nama;
-        cout << "\nTelepon: " << p->telepon;
-        cout << "\nTotal Belanja: Rp" << p->totalBelanja << endl;
-
-        Relasi *r = headR;
-        bool ketemu = false;
-
-        while (r != NULL) {
-            if (r->pembeli == p) {
-                cout << "\nID Transaksi: " << r->idTransaksi;
-                cout << "\nTanggal: " << r->tanggal;
-                cout << "\nLaptop: " << r->laptop->model;
-                cout << "\nJumlah: " << r->jumlah;
-                cout << "\nTotal Harga: Rp" << r->totalHarga << endl;
-                ketemu = true;
-            }
-            r = r->next;
-        }
-
-        if (!ketemu)
-            cout << "Belum memiliki transaksi.\n";
-
-        p = p->next;
-    }
-}
-
-// N. SHOW SETIAP LAPTOP BESERTA PEMBELINYA
-void showAllChildRelation() {
-    Laptop *l = headC;
-
-    if (l == NULL) {
-        cout << "Data laptop kosong!\n";
-        return;
-    }
-
-    while (l != NULL) {
-        cout << "\n========================";
-        cout << "\nID Laptop: " << l->id;
-        cout << "\nMerek: " << l->merek;
-        cout << "\nModel: " << l->model;
-        cout << "\nHarga: Rp" << l->harga;
-        cout << "\nStok: " << l->stok << endl;
-
-        Relasi *r = headR;
-        bool ketemu = false;
-
-        while (r != NULL) {
-            if (r->laptop == l) {
-                cout << "\nID Transaksi: " << r->idTransaksi;
-                cout << "\nTanggal: " << r->tanggal;
-                cout << "\nPembeli: " << r->pembeli->nama;
-                cout << "\nJumlah: " << r->jumlah;
-                cout << "\nTotal Harga: Rp" << r->totalHarga << endl;
-                ketemu = true;
-            }
-            r = r->next;
-        }
-
-        if (!ketemu)
-            cout << "Belum pernah dibeli.\n";
-
-        l = l->next;
-    }
-}
-
-// O. SHOW PEMBELI DARI LAPTOP TERTENTU
 void showParentChild() {
     string id;
     bool ketemu = false;
@@ -600,17 +525,96 @@ void showParentChild() {
             cout << "\nID Pembeli: " << r->pembeli->id;
             cout << "\nNama: " << r->pembeli->nama;
             cout << "\nJumlah: " << r->jumlah;
-            cout << "\nTotal Harga: Rp" << r->totalHarga << endl;
+            cout << "\nSubtotal: Rp" << r->totalHarga << endl;
+
             ketemu = true;
         }
+
         r = r->next;
     }
 
     if (!ketemu)
-        cout << "Belum ada pembeli!\n";
+        cout << "Laptop belum pernah dibeli!\n";
 }
 
-// P. COUNT RELATION DARI PEMBELI
+void showAllChildRelation() {
+    Laptop *l = headC;
+
+    if (l == NULL) {
+        cout << "Data laptop kosong!\n";
+        return;
+    }
+
+    while (l != NULL) {
+        cout << "\n========================\n";
+        cout << "ID Laptop: " << l->id;
+        cout << "\nMerek: " << l->merek;
+        cout << "\nModel: " << l->model;
+        cout << "\nHarga: Rp" << l->harga;
+        cout << "\nStok: " << l->stok << endl;
+
+        Relasi *r = headR;
+        bool ketemu = false;
+
+        while (r != NULL) {
+            if (r->laptop == l) {
+                cout << "\nID Transaksi: " << r->idTransaksi;
+                cout << "\nPembeli: " << r->pembeli->nama;
+                cout << "\nJumlah: " << r->jumlah;
+                cout << "\nSubtotal: Rp" << r->totalHarga << endl;
+
+                ketemu = true;
+            }
+
+            r = r->next;
+        }
+
+        if (!ketemu)
+            cout << "Belum pernah dibeli.\n";
+
+        l = l->next;
+    }
+}
+
+void showAllParentRelation() {
+    Pembeli *p = headP;
+
+    if (p == NULL) {
+        cout << "Data pembeli kosong!\n";
+        return;
+    }
+
+    while (p != NULL) {
+        cout << "\n========================\n";
+        cout << "ID Pembeli: " << p->id;
+        cout << "\nNama: " << p->nama;
+        cout << "\nTelepon: " << p->telepon;
+        cout << "\nTotal Belanja: Rp" << p->totalBelanja << endl;
+
+        Relasi *r = headR;
+        bool ketemu = false;
+
+        while (r != NULL) {
+            if (r->pembeli == p) {
+                cout << "\nID Transaksi: " << r->idTransaksi;
+                cout << "\nTanggal: " << r->tanggal;
+                cout << "\nLaptop: " << r->laptop->model;
+                cout << "\nJumlah: " << r->jumlah;
+                cout << "\nSubtotal: Rp" << r->totalHarga << endl;
+
+                ketemu = true;
+            }
+
+            r = r->next;
+        }
+
+        if (!ketemu)
+            cout << "Belum memiliki transaksi.\n";
+
+        p = p->next;
+    }
+}
+
 void countChildParent() {
     string id;
     int jumlah = 0;
@@ -631,17 +635,30 @@ void countChildParent() {
     Relasi *r = headR;
 
     while (r != NULL) {
-        if (r->pembeli == p)
-            jumlah++;
+        if (r->pembeli == p) {
+            bool sudahAda = false;
+            Relasi *j = headR;
+
+            while (j != r) {
+                if (j->pembeli == p &&
+                    j->idTransaksi == r->idTransaksi) {
+                    sudahAda = true;
+                    break;
+                }
+                j = j->next;
+            }
+
+            if (!sudahAda)
+                jumlah++;
+        }
 
         r = r->next;
     }
 
     cout << "Nama Pembeli: " << p->nama << endl;
-    cout << "Jumlah Relasi: " << jumlah << endl;
+    cout << "Jumlah Transaksi: " << jumlah << endl;
 }
 
-// Q. COUNT RELATION DARI LAPTOP
 void countRelationChild() {
     string id;
     int jumlah = 0;
@@ -662,17 +679,30 @@ void countRelationChild() {
     Relasi *r = headR;
 
     while (r != NULL) {
-        if (r->laptop == l)
-            jumlah++;
+        if (r->laptop == l) {
+            bool sudahAda = false;
+            Relasi *j = headR;
+
+            while (j != r) {
+                if (j->laptop == l &&
+                    j->idTransaksi == r->idTransaksi) {
+                    sudahAda = true;
+                    break;
+                }
+                j = j->next;
+            }
+
+            if (!sudahAda)
+                jumlah++;
+        }
 
         r = r->next;
     }
 
     cout << "Model Laptop: " << l->model << endl;
-    cout << "Jumlah Relasi: " << jumlah << endl;
+    cout << "Jumlah Transaksi: " << jumlah << endl;
 }
 
-// R. COUNT LAPTOP TANPA RELASI
 void countChildTanpaRelasi() {
     Laptop *l = headC;
     int jumlah = 0;
@@ -686,6 +716,7 @@ void countChildTanpaRelasi() {
                 ketemu = true;
                 break;
             }
+
             r = r->next;
         }
 
@@ -698,10 +729,40 @@ void countChildTanpaRelasi() {
         l = l->next;
     }
 
-    cout << "\nJumlah laptop tanpa relasi: " << jumlah << endl;
+    cout << "\nJumlah Laptop Tanpa Transaksi: "
+         << jumlah << endl;
 }
 
-// S. EDIT RELASI / MENGGANTI LAPTOP
+void countParentTanpaRelasi() {
+    Pembeli *p = headP;
+    int jumlah = 0;
+
+    while (p != NULL) {
+        Relasi *r = headR;
+        bool ketemu = false;
+
+        while (r != NULL) {
+            if (r->pembeli == p) {
+                ketemu = true;
+                break;
+            }
+
+            r = r->next;
+        }
+
+        if (!ketemu) {
+            jumlah++;
+            cout << "Pembeli: " << p->id
+                 << " - " << p->nama << endl;
+        }
+
+        p = p->next;
+    }
+
+    cout << "\nJumlah Pembeli Tanpa Transaksi: "
+         << jumlah << endl;
+}
+
 void editRelation() {
     string idP, idT, idLama, idBaru;
 
@@ -742,6 +803,11 @@ void editRelation() {
         return;
     }
 
+    if (lama == baru) {
+        cout << "Laptop baru sama dengan laptop lama!\n";
+        return;
+    }
+
     Relasi *r = headR;
 
     while (r != NULL) {
@@ -750,16 +816,12 @@ void editRelation() {
             r->laptop == lama) {
             break;
         }
+
         r = r->next;
     }
 
     if (r == NULL) {
-        cout << "Relasi transaksi tidak ditemukan!\n";
-        return;
-    }
-
-    if (lama == baru) {
-        cout << "Laptop baru sama dengan laptop lama!\n";
+        cout << "Transaksi tidak ditemukan!\n";
         return;
     }
 
@@ -778,8 +840,9 @@ void editRelation() {
 
     p->totalBelanja += r->totalHarga;
 
-    cout << "\nRelasi berhasil diubah!\n";
+    cout << "\nTransaksi berhasil diubah!\n";
     cout << "ID Transaksi: " << r->idTransaksi << endl;
+    cout << "Nama Pembeli: " << p->nama << endl;
     cout << "Laptop Baru: " << baru->model << endl;
     cout << "Jumlah: " << r->jumlah << endl;
     cout << "Total Harga Baru: Rp" << r->totalHarga << endl;
