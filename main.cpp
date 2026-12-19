@@ -5,7 +5,7 @@ int main() {
     char pilihan;
 
     do {
-        cout << "\n===== SISTEM PENGELOLAAN TOKO LAPTOP =====\n";
+        cout << "\n===== SISTEM PENJUALAN TOKO LAPTOP =====\n";
         cout << "a. Tambahkan Pembeli\n";
         cout << "b. Tambahkan Laptop\n";
         cout << "c. Tambahkan Transaksi\n";
@@ -15,16 +15,19 @@ int main() {
         cout << "g. Cari Pembeli\n";
         cout << "h. Cari Laptop\n";
         cout << "i. Cari Transaksi\n";
-        cout << "j. Tampilkan Semua Data Pembeli\n";
-        cout << "k. Tampilkan Semua Data Laptop\n";
+        cout << "j. Tampilkan Semua Pembeli\n";
+        cout << "k. Tampilkan Semua Laptop\n";
         cout << "l. Tampilkan Laptop dari Pembeli\n";
-        cout << "m. Tampilkan Pembeli dari Laptop\n";
-        cout << "n. Tampilkan Pembeli Beserta Relasi\n";
-        cout << "o. Tampilkan Laptop Beserta Relasi\n";
-        cout << "p. Hitung Jumlah Child dari Pembeli\n";
+        cout << "m. Tampilkan Pembeli Beserta Laptopnya\n";
+        cout << "n. Tampilkan Laptop Beserta Pembelinya\n";
+        cout << "o. Tampilkan Pembeli dari Laptop Tertentu\n";
+        cout << "p. Hitung Transaksi dari Pembeli\n";
+        cout << "q. Hitung Transaksi dari Laptop\n";
+        cout << "r. Hitung Laptop Tanpa Transaksi\n";
+        cout << "s. Edit Transaksi / Mengganti Laptop\n";
         cout << "x. Keluar\n";
 
-        cout << "\nPilihan: ";
+        cout << "\nMasukkan Pilihan: ";
         cin >> pilihan;
 
         switch (pilihan) {
@@ -77,27 +80,39 @@ int main() {
                 break;
 
             case 'm':
-                showParentChild();
-                break;
-
-            case 'n':
                 showAllParentRelation();
                 break;
 
-            case 'o':
+            case 'n':
                 showAllChildRelation();
+                break;
+
+            case 'o':
+                showParentChild();
                 break;
 
             case 'p':
                 countChildParent();
                 break;
 
+            case 'q':
+                countRelationChild();
+                break;
+
+            case 'r':
+                countChildTanpaRelasi();
+                break;
+
+            case 's':
+                editRelation();
+                break;
+
             case 'x':
-                cout << "Program selesai!\n";
+                cout << "\nProgram selesai!\n";
                 break;
 
             default:
-                cout << "Pilihan tidak valid!\n";
+                cout << "\nPilihan tidak tersedia!\n";
         }
 
     } while (pilihan != 'x');
