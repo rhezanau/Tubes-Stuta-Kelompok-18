@@ -18,13 +18,14 @@ int main() {
         cout << "j. Tampilkan Semua Pembeli\n";
         cout << "k. Tampilkan Semua Laptop\n";
         cout << "l. Tampilkan Laptop dari Pembeli\n";
-        cout << "m. Tampilkan Pembeli Beserta Laptopnya\n";
+        cout << "m. Tampilkan Pembeli dari Laptop Tertentu\n";
         cout << "n. Tampilkan Laptop Beserta Pembelinya\n";
-        cout << "o. Tampilkan Pembeli dari Laptop Tertentu\n";
+        cout << "o. Tampilkan Pembeli Beserta Laptopnya\n";
         cout << "p. Hitung Transaksi dari Pembeli\n";
         cout << "q. Hitung Transaksi dari Laptop\n";
         cout << "r. Hitung Laptop Tanpa Transaksi\n";
-        cout << "s. Edit Transaksi / Mengganti Laptop\n";
+        cout << "s. Hitung Pembeli Tanpa Transaksi\n";
+        cout << "t. Edit Transaksi / Mengganti Laptop\n";
         cout << "x. Keluar\n";
 
         cout << "\nMasukkan Pilihan: ";
@@ -80,7 +81,7 @@ int main() {
                 break;
 
             case 'm':
-                showAllParentRelation();
+                showParentChild();
                 break;
 
             case 'n':
@@ -88,7 +89,7 @@ int main() {
                 break;
 
             case 'o':
-                showParentChild();
+                showAllParentRelation();
                 break;
 
             case 'p':
@@ -104,6 +105,10 @@ int main() {
                 break;
 
             case 's':
+                countParentTanpaRelasi();
+                break;
+
+            case 't':
                 editRelation();
                 break;
 
