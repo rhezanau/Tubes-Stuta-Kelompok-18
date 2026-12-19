@@ -49,14 +49,17 @@ void findRelation();
 void showAllParent();
 void showAllChild();
 void showChildParent();
-void showAllParentRelation();
-void showAllChildRelation();
 void showParentChild();
+void showAllChildRelation();
+void showAllParentRelation();
 
 // P-S
 void countChildParent();
 void countRelationChild();
 void countChildTanpaRelasi();
+void countParentTanpaRelasi();
+
+// T
 void editRelation();
 
 #endif
