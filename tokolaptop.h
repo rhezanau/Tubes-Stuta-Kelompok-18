@@ -30,25 +30,33 @@ extern Pembeli *headP;
 extern Laptop *headC;
 extern Relasi *headR;
 
+// A-C
 void insertParent();
 void insertChild();
 void insertRelation();
 
+// D-F
 void deleteParent();
 void deleteChild();
 void deleteRelation();
 
+// G-I
 void findParent();
 void findChild();
 void findRelation();
 
+// J-O
 void showAllParent();
 void showAllChild();
 void showChildParent();
-void showParentChild();
 void showAllParentRelation();
 void showAllChildRelation();
+void showParentChild();
 
+// P-S
 void countChildParent();
+void countRelationChild();
+void countChildTanpaRelasi();
+void editRelation();
 
 #endif
